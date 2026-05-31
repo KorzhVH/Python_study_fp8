@@ -138,24 +138,6 @@ def show_test_average(students):
     print(f"Average for test {test_number}: {format_average(grades)}")
 
 
-# Bonus: add a new test and save it for the next program run.
-def add_new_test(students):
-    print("\nEnter a grade for each student:")
-    for name in students:
-        grade = ask_number(f"{name} (1-5): ", MIN_GRADE, MAX_GRADE)
-        students[name].append(grade)
-    save_students(DATA_FILE, students)
-    print("New test saved to grades.txt.")
-
-
-# Bonus: show a sorted copy without changing the file order.
-def show_sorted_students(students):
-    sorted_students = sorted(students.items(), key=lambda item: calculate_average(item[1]))
-    print("\n--- Students sorted from best to worst ---")
-    for name, grades in sorted_students:
-        print(f"{name}: average {format_average(grades)}")
-
-
 def show_menu():
     print("""
 --- Student Grading Menu ---
@@ -165,8 +147,6 @@ def show_menu():
 4. Show students with a better average than a grade
 5. Calculate the whole-class average
 6. Calculate the average for one test
-7. Add a new test (bonus)
-8. Sort students from best to worst (bonus)
 0. Exit
 """)
 
@@ -179,8 +159,7 @@ def main():
 
     actions = {"1": show_all_students, "2": find_student,
                "3": show_best_and_worst, "4": show_students_better_than,
-               "5": show_class_average, "6": show_test_average,
-               "7": add_new_test, "8": show_sorted_students}
+               "5": show_class_average, "6": show_test_average}
 
     while True:  # Keep showing the menu until the user exits.
         show_menu()
